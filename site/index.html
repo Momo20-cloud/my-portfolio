@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mohamed Jichi — Développeur web & trader</title>
+  <meta name="description" content="Portfolio de Mohamed Jichi : développeur web full-stack et trader depuis 2019. Créateur d'ADR Session Hunter, robot de trading de l'Or pour MetaTrader 5.">
+  <meta name="author" content="Mohamed Jichi">
+  <meta name="theme-color" content="#0b0d10">
+  <meta property="og:title" content="Mohamed Jichi — Développeur web & trader">
+  <meta property="og:description" content="Je construis les outils avec lesquels je trade : robots MetaTrader 5, journal de trading, bots Telegram.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/img/mj.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="nav" id="haut">
+    <div class="wrap nav__inner">
+      <a href="#haut" class="brand" aria-label="Mohamed Jichi, retour en haut">
+        <img src="assets/img/mj.png" alt="" width="32" height="32">
+        <span>Mohamed Jichi</span>
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span></span><span></span>
+      </button>
+      <nav id="menu" class="nav__links" aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#en-cours">En cours</a>
+        <a href="#trading">Trading</a>
+        <a href="#competences">Compétences</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact" class="btn btn--small">Me contacter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow"><span class="dot dot--live"></span> Développeur web · Trader depuis 2019</p>
+          <h1>Je construis les outils<br>avec lesquels <em>je trade.</em></h1>
+          <p class="lead">
+            Je suis Mohamed Jichi, développeur full-stack formé à IGS School (Côte d'Ivoire).
+            Je trade l'Or et le Forex avec la méthode BTMM, et j'ai transformé ma façon de trader
+            en logiciels : un robot MetaTrader 5, une plateforme de vente et de formation,
+            un journal de trading et des bots Telegram.
+          </p>
+          <div class="hero__cta">
+            <a href="#projets" class="btn">Voir mes projets</a>
+            <a href="https://anonymetrader.com" class="btn btn--ghost" target="_blank" rel="noopener">anonymetrader.com ↗</a>
+          </div>
+        </div>
+
+        <aside class="board" aria-label="État de mes projets">
+          <div class="board__head">
+            <span class="mono">projets.status</span>
+            <span class="mono muted" id="clock">--:-- GMT</span>
+          </div>
+          <ul class="board__list">
+            <li>
+              <div>
+                <strong>ADR Session Hunter</strong>
+                <span class="mono muted">MQL5 · Web · Telegram</span>
+              </div>
+              <span class="pill pill--live">En ligne</span>
+            </li>
+            <li>
+              <div>
+                <strong>Trading Journal AI</strong>
+                <span class="mono muted">Next.js · Prisma · IA</span>
+              </div>
+              <span class="pill pill--wip">Préproduction</span>
+            </li>
+            <li>
+              <div>
+                <strong>PronoBot</strong>
+                <span class="mono muted">Python · Telegram</span>
+              </div>
+              <span class="pill pill--wip">MVP</span>
+            </li>
+            <li>
+              <div>
+                <strong>Robot de signaux Telegram</strong>
+                <span class="mono muted">Python · Telegram</span>
+              </div>
+              <span class="pill pill--live">En ligne</span>
+            </li>
+          </ul>
+          <svg class="board__chart" viewBox="0 0 320 70" preserveAspectRatio="none" aria-hidden="true">
+            <g class="candles">
+              <rect x="6" y="38" width="8" height="12"/><line x1="10" y1="34" x2="10" y2="54"/>
+              <rect x="22" y="34" width="8" height="10" class="up"/><line x1="26" y1="30" x2="26" y2="48" class="up"/>
+              <rect x="38" y="36" width="8" height="8"/><line x1="42" y1="32" x2="42" y2="48"/>
+              <rect x="54" y="34" width="8" height="9" class="up"/><line x1="58" y1="31" x2="58" y2="46" class="up"/>
+              <rect x="70" y="38" width="8" height="14"/><line x1="74" y1="35" x2="74" y2="58"/>
+              <rect x="86" y="48" width="8" height="12"/><line x1="90" y1="44" x2="90" y2="66"/>
+              <rect x="102" y="44" width="8" height="14" class="up"/><line x1="106" y1="40" x2="106" y2="62" class="up"/>
+              <rect x="118" y="36" width="8" height="12" class="up"/><line x1="122" y1="32" x2="122" y2="50" class="up"/>
+              <rect x="134" y="30" width="8" height="10" class="up"/><line x1="138" y1="26" x2="138" y2="42" class="up"/>
+              <rect x="150" y="30" width="8" height="7"/><line x1="154" y1="27" x2="154" y2="40"/>
+              <rect x="166" y="22" width="8" height="12" class="up"/><line x1="170" y1="18" x2="170" y2="36" class="up"/>
+              <rect x="182" y="16" width="8" height="10" class="up"/><line x1="186" y1="12" x2="186" y2="28" class="up"/>
+              <rect x="198" y="18" width="8" height="6"/><line x1="202" y1="14" x2="202" y2="27"/>
+              <rect x="214" y="10" width="8" height="12" class="up"/><line x1="218" y1="6" x2="218" y2="24" class="up"/>
+              <rect x="230" y="8" width="8" height="8" class="up"/><line x1="234" y1="4" x2="234" y2="18" class="up"/>
+            </g>
+            <line x1="0" y1="6" x2="320" y2="6" class="adr"/>
+            <text x="316" y="16" text-anchor="end" class="adr-label">ligne ADR</text>
+          </svg>
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <dl class="stats">
+          <div><dt>Trading depuis</dt><dd>2019</dd></div>
+          <div><dt>Années gagnantes au backtest de l'Or*</dt><dd>7 / 7</dd></div>
+          <div><dt>Trades rejoués 2020 – 2026*</dt><dd>421</dd></div>
+          <div><dt>Projets en production ou en cours</dt><dd>4</dd></div>
+        </dl>
+        <p class="footnote">* Résultats simulés (backtest), pas des gains réels ni une garantie.</p>
+      </div>
+    </section>
+
+    <!-- PROJETS RÉALISÉS -->
+    <section class="section" id="projets">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker mono">01 — Réalisé</p>
+          <h2>Ce qui est en ligne</h2>
+        </header>
+
+        <article class="feature reveal">
+          <div class="feature__media">
+            <figure class="shot shot--desktop">
+              <img src="assets/img/anonymetrader-desktop.png" alt="Page d'accueil d'anonymetrader.com : « Le robot qui trade l'Or pendant que tu vis ta journée », avec un graphique MetaTrader 5 et une alerte Telegram" loading="lazy" width="1440" height="900">
+            </figure>
+            <figure class="shot shot--phone">
+              <img src="assets/img/anonymetrader-mobile.png" alt="La même page sur téléphone" loading="lazy" width="420" height="900">
+            </figure>
+          </div>
+          <div class="feature__body">
+            <p class="kicker mono">Produit · 2026</p>
+            <h3>ADR Session Hunter <span class="muted">par Anonymetrader</span></h3>
+            <p>
+              Ma méthode de trading de l'Or (BTMM), transformée en robot pour MetaTrader 5
+              et vendue avec sa plateforme. Le robot mesure la nuit asiatique, repère le piège
+              de Londres puis prend le trade à New York, avec stop, objectif et alerte Telegram.
+            </p>
+            <ul class="checks">
+              <li><strong>Robot MT5 en MQL5</strong> : analyse, dessin sur le graphique, gestion du risque et break-even.</li>
+              <li><strong>Alertes Telegram</strong> avec l'image du graphique, connexion en un clic.</li>
+              <li><strong>Licences</strong> liées au compte de trading, mises à jour à vie.</li>
+              <li><strong>Paiement</strong> en crypto (USDT, BTC, ETH) et Mobile Money (Wave, Orange, MTN).</li>
+              <li><strong>Formation, salle de classe en direct</strong>, copy trading et journal intégrés.</li>
+            </ul>
+            <div class="tags">
+              <span>MQL5</span><span>MetaTrader 5</span><span>Telegram Bot API</span><span>Paiements crypto</span><span>Mobile Money</span>
+            </div>
+            <a href="https://anonymetrader.com" class="link" target="_blank" rel="noopener">Visiter anonymetrader.com ↗</a>
+          </div>
+        </article>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card__top">
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.3 0 1.6l4.7 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.2 4.9 3.6c.6.4 1.4.1 1.6-.6l3-14.3c.2-.9-.7-1.6-1.3-1.3Z"/></svg>
+              </span>
+              <span class="pill pill--live">En ligne</span>
+            </div>
+            <h3>Robot de signaux Telegram</h3>
+            <p>Le robot qui publie les signaux dans le canal VIP (entrée, stop, objectif, suivi), sur un catalogue d'environ 120 actifs. Avec son « usine » : chaque client abonné reçoit sa propre copie du robot.</p>
+            <div class="tags"><span>Python</span><span>Telegram</span><span>Multi-clients</span><span>Railway</span></div>
+            <a href="https://github.com/Momo20-cloud/T-l-gram-BOT" class="link" target="_blank" rel="noopener">Code sur GitHub ↗</a>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__top">
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM2 19h20" fill="none" stroke-width="1.8"/></svg>
+              </span>
+              <span class="pill">2021</span>
+            </div>
+            <h3>Projets de formation</h3>
+            <p>Mes premiers projets à IGS School : clone des pages Facebook et Twitter en Tailwind CSS, sites Laravel, application de chat, jeu en React, formulaires AngularJS, exercices Vue.js.</p>
+            <div class="tags"><span>Tailwind</span><span>Laravel</span><span>React</span><span>Vue</span></div>
+            <a href="https://github.com/Momo20-cloud?tab=repositories" class="link" target="_blank" rel="noopener">Tous les dépôts ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EN COURS -->
+    <section class="section section--alt" id="en-cours">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker mono">02 — En cours</p>
+          <h2>Ce que je construis en ce moment</h2>
+        </header>
+
+        <article class="feature feature--reverse reveal">
+          <div class="feature__media">
+            <div class="mock" role="img" aria-label="Aperçu illustratif du tableau de bord de Trading Journal AI : résultat en R, taux de réussite, discipline et derniers trades">
+              <div class="mock__bar"><i></i><i></i><i></i><span class="mono">journal / tableau de bord</span></div>
+              <div class="mock__grid">
+                <div class="kpi"><span>Résultat</span><b class="up">+12,4 R</b></div>
+                <div class="kpi"><span>Réussite</span><b>58 %</b></div>
+                <div class="kpi"><span>Plan respecté</span><b>9 / 10</b></div>
+                <div class="mock__curve">
+                  <svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0" stop-color="#e0a826" stop-opacity=".35"/>
+                        <stop offset="1" stop-color="#e0a826" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 78 L20 72 L40 75 L60 64 L80 66 L100 55 L120 58 L140 47 L160 50 L180 40 L200 44 L220 32 L240 35 L260 24 L280 20 L300 14 L300 90 L0 90Z" fill="url(#fill)"/>
+                    <path d="M0 78 L20 72 L40 75 L60 64 L80 66 L100 55 L120 58 L140 47 L160 50 L180 40 L200 44 L220 32 L240 35 L260 24 L280 20 L300 14" fill="none" stroke="#e0a826" stroke-width="2"/>
+                  </svg>
+                </div>
+                <ul class="mock__trades mono">
+                  <li><span>XAUUSD · Achat</span><span class="up">+2,1 R</span></li>
+                  <li><span>USDJPY · Vente</span><span class="down">−1,0 R</span></li>
+                  <li><span>GBPUSD · Achat</span><span class="up">+1,6 R</span></li>
+                </ul>
+              </div>
+            </div>
+            <p class="caption">Aperçu illustratif, données fictives.</p>
+          </div>
+          <div class="feature__body">
+            <p class="kicker mono">Application web · préproduction</p>
+            <h3>Trading Journal AI</h3>
+            <p>
+              Un journal de trading orienté discipline : chaque trade est noté tout seul,
+              comparé au plan, et l'analyse montre ce qui marche vraiment pour le trader.
+            </p>
+            <div class="progress" aria-label="Avancement">
+              <div class="progress__bar"><span style="width:80%"></span></div>
+              <span class="mono muted">≈ 80 % · mise en production en préparation</span>
+            </div>
+            <ul class="steps">
+              <li class="done">Comptes, sessions sécurisées et accès privé</li>
+              <li class="done">Lecture des captures TradingView par un modèle de vision IA</li>
+              <li class="done">Import / export MT4 et MT5, synchronisation par Expert Advisor MT5</li>
+              <li class="done">Module Backtest isolé du journal réel, contrôles automatiques</li>
+              <li class="done">Tableau de bord, profil trader, taille de position, psychologie et tags</li>
+              <li class="done">Image Docker et intégration continue sur GitHub Actions</li>
+              <li class="todo">Passage en production sur PostgreSQL et stockage S3</li>
+              <li class="todo">Abonnement Pro (Stripe) et pages légales</li>
+            </ul>
+            <div class="tags">
+              <span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>SQLite / PostgreSQL</span><span>API Claude (vision)</span><span>Vitest</span><span>Docker</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--wide reveal">
+          <div class="card__split">
+            <div>
+              <div class="card__top">
+                <span class="card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke-width="1.8"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/></svg>
+                </span>
+                <span class="pill pill--wip">MVP en cours</span>
+              </div>
+              <h3>PronoBot</h3>
+              <p>
+                Bot Telegram de pronostics football pour les cinq grands championnats européens.
+                Il croise calendrier, résultats et statistiques historiques pour proposer des
+                analyses argumentées, sans pari automatique ni promesse de gain.
+              </p>
+              <div class="tags"><span>Python</span><span>python-telegram-bot</span><span>SQLite</span><span>APIs football</span></div>
+            </div>
+            <ul class="steps">
+              <li class="done">Audit des sources de données gratuites et légales</li>
+              <li class="done">Collecte calendrier, résultats et statistiques</li>
+              <li class="done">Bot Telegram en français et plateforme locale</li>
+              <li class="todo">Modèle de prédiction et suivi de sa précision</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRADING -->
+    <section class="section" id="trading">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker mono">03 — Trading</p>
+          <h2>Comment je lis l'Or</h2>
+          <p class="section__lead">
+            L'Or suit souvent le même schéma : une nuit calme, un piège à Londres,
+            le vrai mouvement à New York. C'est la base de la méthode BTMM que j'applique
+            chaque jour, et le plan que suit mon robot.
+          </p>
+        </header>
+
+        <figure class="session reveal">
+          <div class="session__scroll">
+            <svg viewBox="0 0 900 300" role="img" aria-labelledby="session-title session-desc">
+              <title id="session-title">Le schéma d'une journée sur l'Or</title>
+              <desc id="session-desc">Pendant la session asiatique, le prix reste dans une zone étroite. À Londres, il casse la zone vers le bas pour piéger les vendeurs. À New York, il repart à la hausse vers la ligne ADR, l'objectif.</desc>
+              <!-- session bands -->
+              <rect x="0" y="20" width="300" height="250" class="band band--asia"/>
+              <rect x="300" y="20" width="270" height="250" class="band band--london"/>
+              <rect x="570" y="20" width="330" height="250" class="band band--ny"/>
+              <text x="20" y="48" class="band__name">Asie</text>
+              <text x="20" y="66" class="band__time">la nuit</text>
+              <text x="320" y="48" class="band__name">Londres</text>
+              <text x="320" y="66" class="band__time">8 h – 11 h GMT</text>
+              <text x="590" y="48" class="band__name">New York</text>
+              <text x="590" y="66" class="band__time">13 h – 17 h GMT</text>
+              <!-- ADR line -->
+              <line x1="0" y1="92" x2="900" y2="92" class="adr"/>
+              <text x="884" y="86" text-anchor="end" class="lbl lbl--gold">Objectif : ligne ADR</text>
+              <!-- Asia range -->
+              <rect x="30" y="160" width="250" height="44" class="range"/>
+              <text x="40" y="224" class="lbl">Zone calme mesurée</text>
+              <!-- price path -->
+              <path class="price" d="M30 184 L55 172 L75 190 L100 168 L125 194 L150 174 L175 190 L200 166 L225 186 L250 176 L280 182 L310 196 L340 214 L365 230 L385 246 L405 236 L430 222 L455 232 L480 214 L510 200 L545 190 L575 182 L605 160 L640 168 L675 140 L710 148 L745 120 L780 126 L815 100 L850 94"/>
+              <!-- trap marker -->
+              <circle cx="385" cy="246" r="6" class="mark mark--trap"/>
+              <text x="290" y="266" class="lbl lbl--red">Le piège : faux départ à la baisse</text>
+              <!-- entry -->
+              <circle cx="575" cy="182" r="6" class="mark mark--entry"/>
+              <text x="590" y="206" class="lbl lbl--green">Entrée · stop sous le piège</text>
+              <line x1="560" y1="252" x2="640" y2="252" class="stop"/>
+              <text x="648" y="256" class="lbl lbl--red">Stop</text>
+            </svg>
+          </div>
+          <figcaption>Schéma simplifié. Le robot attend que tout soit réuni ; sinon, il ne trade pas.</figcaption>
+        </figure>
+
+        <div class="trade-grid">
+          <div class="skills reveal">
+            <h3>Mes compétences en trading</h3>
+            <ul class="skill-list">
+              <li><b>BTMM</b><span>Beat the Market Maker : la méthode avec laquelle je suis devenu rentable.</span></li>
+              <li><b>SMV</b><span>Formé chez ULTRAFX : un mélange de SMC (Smart Money Concepts) et de Wyckoff.</span></li>
+              <li><b>Sessions & ADR</b><span>Lecture Asie / Londres / New York et objectifs fixés par l'amplitude moyenne du jour.</span></li>
+              <li><b>Gestion du risque</b><span>1 % de risque par trade, stop systématique, break-even, taille de lot calculée.</span></li>
+              <li><b>Backtesting</b><span>Tests sur les vrais prix de 2020 à 2026, robustesse, heures et setups analysés.</span></li>
+              <li><b>Marchés</b><span>Or (XAUUSD), USDJPY, GBPUSD et paires majeures, en M1 et M15.</span></li>
+              <li><b>Automatisation</b><span>Robots et Expert Advisors MetaTrader 5, alertes et copy trading.</span></li>
+            </ul>
+          </div>
+
+          <div class="backtest reveal">
+            <div class="backtest__head">
+              <h3>Backtest du robot sur l'Or</h3>
+              <span class="mono muted">janv. 2020 → oct. 2026</span>
+            </div>
+            <p class="muted small">Compte de 10 000 $, 1 % de risque par trade, rejoué sur les vrais prix.</p>
+            <dl class="bt">
+              <div><dt>Années gagnantes</dt><dd>7 / 7</dd></div>
+              <div><dt>Trades gagnants</dt><dd>257 / 421</dd></div>
+              <div><dt>Plus grosse baisse</dt><dd>7,2 %</dd></div>
+              <div><dt>Capital final simulé</dt><dd>30 880 $</dd></div>
+            </dl>
+            <div class="winbar" aria-label="61 % de trades gagnants, 39 % au stop">
+              <span class="winbar__win" style="width:61%">61 % gagnants</span>
+              <span class="winbar__loss">39 % au stop</span>
+            </div>
+            <p class="small">Sur USDJPY : <b>+64,9 R</b>, pire baisse 12,7 %.</p>
+            <p class="disclaimer">
+              Résultats simulés, pas des gains réels, et aucune garantie pour la suite.
+              En réel, les séries de pertes peuvent être plus longues. Le trading comporte un risque de perte en capital.
+            </p>
+          </div>
+        </div>
+
+        <ol class="timeline reveal">
+          <li><span class="mono">2019</span><b>Premiers trades</b><p>Price action, Wyckoff : beaucoup de stratégies testées, sans régularité.</p></li>
+          <li><span class="mono">BTMM</span><b>La méthode qui a tout changé</b><p>Première méthode avec laquelle je suis devenu rentable.</p></li>
+          <li><span class="mono">SMV</span><b>Formé chez ULTRAFX</b><p>SMC et Wyckoff réunis dans une même lecture du marché.</p></li>
+          <li><span class="mono">2026</span><b>ADR Session Hunter</b><p>Ma méthode quotidienne, mise dans un robot MetaTrader 5.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section class="section section--alt" id="competences">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker mono">04 — Compétences</p>
+          <h2>Ma boîte à outils</h2>
+        </header>
+        <div class="stack">
+          <div class="stack__col reveal">
+            <h3>Front-end</h3>
+            <ul><li>HTML & CSS</li><li>Tailwind CSS</li><li>JavaScript & TypeScript</li><li>React & Next.js</li><li>Vue.js, AngularJS</li></ul>
+          </div>
+          <div class="stack__col reveal">
+            <h3>Back-end & données</h3>
+            <ul><li>Node.js</li><li>PHP & Laravel</li><li>Python</li><li>Prisma</li><li>SQLite & PostgreSQL</li></ul>
+          </div>
+          <div class="stack__col reveal">
+            <h3>Trading & automatisation</h3>
+            <ul><li>MQL5 & MetaTrader 5</li><li>Expert Advisors</li><li>Bots Telegram</li><li>API Claude (vision)</li><li>Paiements crypto & Mobile Money</li></ul>
+          </div>
+          <div class="stack__col reveal">
+            <h3>Qualité & déploiement</h3>
+            <ul><li>Git & GitHub</li><li>GitHub Actions</li><li>Docker</li><li>Tests Vitest</li><li>GitHub Pages</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section class="section" id="parcours">
+      <div class="wrap about">
+        <div class="about__photo reveal">
+          <img src="assets/img/profil.jpg" alt="Portrait de Mohamed Jichi" width="240" height="320" loading="lazy">
+        </div>
+        <div class="about__text reveal">
+          <p class="kicker mono">05 — Parcours</p>
+          <h2>Du code d'école au produit en ligne</h2>
+          <p>
+            J'ai appris à coder à <b>IGS School</b>, une école ivoirienne qui forme des développeurs
+            à partir de zéro avec une pédagogie active. J'y ai réalisé mes premiers projets en
+            JavaScript, PHP/Laravel, Python et Tailwind CSS.
+          </p>
+          <p>
+            En parallèle, je trade depuis 2019. Le jour où ma méthode est devenue rentable,
+            j'ai voulu l'automatiser : c'est ainsi que mes deux métiers se sont rejoints.
+            Aujourd'hui je conçois, code et maintiens seul des produits complets, du robot
+            MetaTrader 5 jusqu'au paiement et à la formation des clients.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="wrap contact__inner reveal">
+        <p class="kicker mono">06 — Contact</p>
+        <h2>Un projet web, un robot de trading, un bot&nbsp;?</h2>
+        <p class="section__lead">Parlons-en. Je réponds sur GitHub et via anonymetrader.com.</p>
+        <div class="hero__cta">
+          <a href="https://github.com/Momo20-cloud" class="btn" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://anonymetrader.com" class="btn btn--ghost" target="_blank" rel="noopener">anonymetrader.com ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year">2026</span> Mohamed Jichi</span>
+      <span class="muted small">Le trading comporte un risque de perte en capital. Rien sur ce site n'est un conseil en investissement.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
