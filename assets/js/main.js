@@ -124,8 +124,19 @@
 
   /* Découpe des titres en mots */
   $$('.split').forEach((el) => {
-    el.innerHTML = el.textContent.trim().split(/\s+/)
-      .map((w) => `<span class="w"><span>${w}</span></span>`).join(' ');
+    const words = el.textContent.trim().split(/\s+/);
+    el.setAttribute('aria-label', words.join(' '));
+    el.textContent = '';
+    words.forEach((w, i) => {
+      const outer = document.createElement('span');
+      const inner = document.createElement('span');
+      outer.className = 'w';
+      outer.setAttribute('aria-hidden', 'true');
+      inner.textContent = w;
+      outer.appendChild(inner);
+      el.appendChild(outer);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
   });
 
   /* ---------- Préchargeur + entrée ---------- */
@@ -246,7 +257,7 @@
   gsap.from('.step', { y: 40, opacity: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: '.process', start: 'top 80%' } });
 
   /* ---------- Réalisations : défilement horizontal ---------- */
-  mm.add('(min-width: 901px)', () => {
+  mm.add('(min-width: 901px) and (min-height: 640px)', () => {
     const track = $('.work__track');
     const dist = () => track.scrollWidth - window.innerWidth;
     const tween = gsap.to(track, {
@@ -265,7 +276,7 @@
         scrollTrigger: { trigger: m, containerAnimation: tween, start: 'left 95%', end: 'left 45%', scrub: true } });
     });
   });
-  mm.add('(max-width: 900px)', () => {
+  mm.add('(max-width: 900px), (max-height: 639px)', () => {
     $$('.panel').forEach((p) => gsap.from(p, { y: 60, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: p, start: 'top 85%' } }));
   });
   $$('.tg__msg').forEach((m, i) => gsap.from(m, { y: 20, opacity: 0, duration: 0.6, delay: i * 0.35, scrollTrigger: { trigger: '.tg', start: 'top 80%' } }));

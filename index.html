@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Mohamed Jichi — Développeur web, robots de trading & automatisation</title>
   <meta name="description" content="Mohamed Jichi, développeur full-stack en Côte d'Ivoire : sites web, applications sur mesure, robots de trading MetaTrader 5, bots Telegram et intégration IA. Devis gratuit.">
   <meta name="author" content="Mohamed Jichi">
@@ -16,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>document.documentElement.classList.replace('no-js','js');</script>
+  <script src="assets/js/boot.js"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -64,7 +66,7 @@
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="wrap hero__inner">
         <p class="badge hero-in"><span class="pulse"></span> Disponible pour de nouveaux projets</p>
-        <h1 class="hero__title">
+        <h1 class="hero__title" aria-label="Je conçois des sites web, des applications, des robots de trading et des bots Telegram qui travaillent pour vous.">
           <span class="line"><span class="word">Je</span> <span class="word">conçois</span> <span class="word">des</span></span>
           <span class="line rotator" aria-live="polite">
             <span class="rotator__item is-active">sites web</span>
@@ -257,10 +259,10 @@
             <div class="panel__media panel__media--prono">
               <div class="prono">
                 <div class="prono__row"><span>Arsenal</span><b class="mono">58 %</b><span>Chelsea</span></div>
-                <div class="prono__bar"><i style="--w:58%"></i><i style="--w:24%"></i><i style="--w:18%"></i></div>
+                <div class="prono__bar prono__bar--1"><i></i><i></i><i></i></div>
                 <div class="prono__legend mono tiny muted"><span>Domicile</span><span>Nul</span><span>Extérieur</span></div>
                 <div class="prono__row"><span>Real Madrid</span><b class="mono">46 %</b><span>Séville</span></div>
-                <div class="prono__bar"><i style="--w:46%"></i><i style="--w:30%"></i><i style="--w:24%"></i></div>
+                <div class="prono__bar prono__bar--2"><i></i><i></i><i></i></div>
               </div>
               <span class="mono tiny muted mock__note">Illustration</span>
             </div>
@@ -338,7 +340,7 @@
               <div><dt>Plus grosse baisse</dt><dd><span data-count="7.2" data-dec="1">7,2</span> %</dd></div>
               <div><dt>Capital final simulé</dt><dd><span data-count="30880" data-sep="1">30 880</span> $</dd></div>
             </dl>
-            <div class="winbar"><span class="winbar__w" style="--w:61%">61 % gagnants</span><span class="winbar__l">39 % au stop</span></div>
+            <div class="winbar"><span class="winbar__w">61 % gagnants</span><span class="winbar__l">39 % au stop</span></div>
             <p class="disclaimer">Résultats simulés, pas des gains réels, sans garantie pour la suite. Le trading comporte un risque de perte en capital.</p>
           </div>
         </div>
@@ -429,8 +431,8 @@
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
