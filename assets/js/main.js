@@ -71,50 +71,65 @@
   /* ---------- Toile animée du haut de page ---------- */
   const canvas = $('.hero__canvas');
   const ctx = canvas.getContext('2d');
-  let W = 0, H = 0, dpr = 1, t = 0, mx = 0.5, my = 0.5, heroVisible = true;
+  /* Allégée : dégradés calculés une fois, ~30 images/s, pas de calcul hors écran */
+  let W = 0, H = 0, dpr = 1, t = 0, mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5;
+  let heroVisible = true, grads = [], lines = 16, last = 0;
+  const STEP = 14;
   const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = canvas.clientWidth; H = canvas.clientHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineWidth = 1;
+    lines = W < 700 ? 10 : 16;
+    grads = Array.from({ length: lines }, (_, i) => {
+      const p = i / lines;
+      const g = ctx.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0, `rgba(124,92,255,${0.03 + p * 0.16})`);
+      g.addColorStop(1, `rgba(45,226,230,${0.03 + p * 0.2})`);
+      return g;
+    });
   };
   const draw = () => {
     ctx.clearRect(0, 0, W, H);
-    const lines = W < 700 ? 14 : 22;
+    mx += (tx - mx) * 0.08; my += (ty - my) * 0.08;
+    const pull = (my - 0.5) * 90;
     for (let i = 0; i < lines; i++) {
       const p = i / lines;
-      const grad = ctx.createLinearGradient(0, 0, W, 0);
-      grad.addColorStop(0, `rgba(124,92,255,${0.02 + p * 0.16})`);
-      grad.addColorStop(1, `rgba(45,226,230,${0.02 + p * 0.2})`);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = grads[i];
       ctx.beginPath();
       const base = H * (0.42 + p * 0.5);
-      for (let x = 0; x <= W; x += 8) {
-        const nx = x / W;
-        const lift = Math.exp(-((nx - mx) ** 2) / 0.04) * (my - 0.5) * 90;
+      const amp = 18 + p * 26, lift = pull * (1 - p);
+      for (let x = 0; x <= W + STEP; x += STEP) {
+        const nx = x / W, d = nx - mx;
         const y = base
-          + Math.sin(nx * 6 + t * 0.9 + p * 4) * (18 + p * 26)
+          + Math.sin(nx * 6 + t * 0.9 + p * 4) * amp
           + Math.sin(nx * 13 - t * 0.6 + p * 9) * 8
-          + lift * (1 - p);
+          + (d > -0.5 && d < 0.5 ? Math.exp(-(d * d) / 0.04) * lift : 0);
         x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
       ctx.stroke();
     }
   };
-  const loop = () => {
-    if (heroVisible) { t += 0.012; draw(); }
+  const loop = (now) => {
+    if (heroVisible && !document.hidden && now - last > 32) {
+      t += 0.024; last = now; draw();
+    }
     requestAnimationFrame(loop);
   };
+  let rz;
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resize(); if (reduce) draw(); }, 150); });
   if (reduce) draw(); else requestAnimationFrame(loop);
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe($('.hero'));
+  let heroRect = null;
+  $('.hero').addEventListener('pointerenter', () => { heroRect = canvas.getBoundingClientRect(); });
   $('.hero').addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    mx = (e.clientX - r.left) / r.width;
-    my = (e.clientY - r.top) / r.height;
-  });
+    const r = heroRect || (heroRect = canvas.getBoundingClientRect());
+    tx = (e.clientX - r.left) / r.width;
+    ty = (e.clientY - r.top) / r.height;
+  }, { passive: true });
+  window.addEventListener('scroll', () => { heroRect = null; }, { passive: true });
 
   /* ---------- Sans GSAP : contenu visible et fin ---------- */
   if (!hasGsap) return;
@@ -194,12 +209,17 @@
   if (finePointer) {
     const cursor = $('.cursor');
     const label = $('.cursor__label');
-    const cx = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
-    const cy = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
-    window.addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); });
+    /* Suit la souris presque sans retard ; état mis à jour seulement s'il change */
+    const cx = gsap.quickTo(cursor, 'x', { duration: 0.12, ease: 'power2' });
+    const cy = gsap.quickTo(cursor, 'y', { duration: 0.12, ease: 'power2' });
+    window.addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); }, { passive: true });
+    let state = '';
     document.addEventListener('pointerover', (e) => {
       const lab = e.target.closest('[data-cursor]');
       const hov = e.target.closest('a, button, select, input, textarea, .service');
+      const next = hov ? 'hover' : lab ? `label:${lab.dataset.cursor}` : '';
+      if (next === state) return;
+      state = next;
       cursor.classList.toggle('is-label', !!lab && !hov);
       label.textContent = lab && !hov ? lab.dataset.cursor : '';
       cursor.classList.toggle('is-hover', !!hov);
@@ -209,12 +229,19 @@
     $$('.magnetic').forEach((el) => {
       const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'elastic.out(1, .4)' });
       const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1, .4)' });
-      el.addEventListener('pointermove', (e) => {
+      /* Centre mesuré une fois à l'entrée (sans le décalage en cours), pas à chaque mouvement */
+      let c = null;
+      const measure = () => {
         const r = el.getBoundingClientRect();
-        xTo((e.clientX - r.left - r.width / 2) * 0.3);
-        yTo((e.clientY - r.top - r.height / 2) * 0.4);
-      });
-      el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
+        c = { x: r.left - gsap.getProperty(el, 'x') + r.width / 2, y: r.top - gsap.getProperty(el, 'y') + r.height / 2 };
+      };
+      el.addEventListener('pointerenter', measure);
+      el.addEventListener('pointermove', (e) => {
+        if (!c) measure();
+        xTo((e.clientX - c.x) * 0.3);
+        yTo((e.clientY - c.y) * 0.4);
+      }, { passive: true });
+      el.addEventListener('pointerleave', () => { c = null; xTo(0); yTo(0); });
     });
 
     /* Halo qui suit la souris sur les services */
